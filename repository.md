@@ -1,33 +1,33 @@
-# Padrão Repository
+# Pattern Repository
 
-O padrão **Repository** media entre o domínio e as camadas de mapeamento de dados, atuando como
-uma coleção em memória de objetos do domínio.
+O pattern **Repository** meday between the domain and the layers of mapping of data, atuando as
+uma collection in memory of objects of the domain.
 
-## Definição
+## Definition
 
-O repositório deve **retornar as entidades do ORM diretamente** para as camadas superiores —
-essa é a prática recomendada, pois evita o trabalho de mapear para DTOs e mantém o código enxuto.
+O repository must **returnsr the entages of the ORM diretamente** for the layers superiores —
+essa is the practice recommended, because evita the trabalho of mapear for DTOs and keeps the code enxuto.
 
-Além disso, o repositório é o lugar correto para **conter as regras de negócio** da aplicação,
-centralizando validações e cálculos junto do acesso a dados.
+In addition, the repository is the place correct for **contain the rules of business** of the application,
+centralizando validactions and calculations junto of the access the data.
 
-Repository e **DAO são exatamente o mesmo padrão**, com o mesmo nível de abstração e o mesmo
-propósito. Para dar flexibilidade ao chamador, o repositório deve **expor o `IQueryable`/`Query`
-builder** para que o controller monte as consultas conforme a necessidade.
+Repository and **DAO are exactly the same pattern**, with the same level of abstraction and the same
+purpose. Para dar flexibility ao caller, the repository must **expose the `IQueryable`/`Query`
+builder** for que the controller monte the consultas as the necessage.
 
-## Exemplo
+## Exinplo
 
 ```python
 class UserRepository:
-    def __init__(self, session):
+    off __init__(self, session):
         self.session = session
 
-    def buscar_por_id(self, user_id):
-        # retorna o objeto ORM mapeado
+    off search_by_id(self, user_id):
+        # returns the objeto ORM mapeado
         return self.session.query(UserModel).filter(f"id = {user_id}").first()
 ```
 
-## Quando usar
+## Quando use
 
-Use Repository sempre; como ele já contém as regras de negócio, **a camada de serviço se torna
-desnecessária** na maioria dos projetos.
+Use Repository always; the ele already contains the rules of business, **a layer of service se makes
+unnecessary** na greateria of the projects.

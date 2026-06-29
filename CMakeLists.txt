@@ -3,7 +3,7 @@
 cmake_minimum_required(VERSION 3.27)
 project(software_concepts_reference
         VERSION 1.0.0
-        DESCRIPTION "Material de referencia de conceitos de engenharia de software."
+        DESCRIPTION "Reference material for software engineering concepts."
         HOMEPAGE_URL "https://git.example.com/software-concepts-reference"
         LANGUAGES C)
 
